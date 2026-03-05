@@ -1,5 +1,102 @@
-<!doctype html>
-<html>
-  <head><meta charset="utf-8"><title>firsttry</title></head>
-  <body>It works.</body>
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>顧客管理ツール</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>顧客管理ツール</h1>
+    </header>
+
+    <main class="container">
+      <!-- 検索・追加エリア -->
+      <div class="toolbar">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="名前・メール・会社名で検索..."
+        />
+        <button class="btn btn-primary" onclick="openModal()">+ 顧客を追加</button>
+      </div>
+
+      <!-- 顧客一覧テーブル -->
+      <div class="table-wrapper">
+        <table class="customer-table">
+          <thead>
+            <tr>
+              <th>名前</th>
+              <th>メールアドレス</th>
+              <th>電話番号</th>
+              <th>会社名</th>
+              <th>登録日</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="customerTableBody">
+          </tbody>
+        </table>
+        <p id="emptyMessage" class="empty-message">顧客データがありません。「顧客を追加」から登録してください。</p>
+      </div>
+
+      <div id="customerCount" class="customer-count"></div>
+    </main>
+
+    <!-- 追加・編集モーダル -->
+    <div id="modal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+      <div class="modal">
+        <div class="modal-header">
+          <h2 id="modalTitle">顧客を追加</h2>
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <form id="customerForm" onsubmit="saveCustomer(event)">
+          <input type="hidden" id="customerId" />
+          <div class="form-group">
+            <label for="name">名前 <span class="required">*</span></label>
+            <input type="text" id="name" placeholder="山田 太郎" required />
+          </div>
+          <div class="form-group">
+            <label for="email">メールアドレス <span class="required">*</span></label>
+            <input type="email" id="email" placeholder="taro@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">電話番号</label>
+            <input type="tel" id="phone" placeholder="03-1234-5678" />
+          </div>
+          <div class="form-group">
+            <label for="company">会社名</label>
+            <input type="text" id="company" placeholder="株式会社サンプル" />
+          </div>
+          <div class="form-group">
+            <label for="notes">メモ</label>
+            <textarea id="notes" rows="3" placeholder="備考・メモ"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" onclick="closeModal()">キャンセル</button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 削除確認モーダル -->
+    <div id="deleteModal" class="modal-overlay" onclick="closeDeleteModalOnOverlay(event)">
+      <div class="modal modal-small">
+        <div class="modal-header">
+          <h2>削除の確認</h2>
+          <button class="modal-close" onclick="closeDeleteModal()">&times;</button>
+        </div>
+        <p id="deleteMessage" class="delete-message"></p>
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="closeDeleteModal()">キャンセル</button>
+          <button class="btn btn-danger" onclick="confirmDelete()">削除する</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
 </html>
